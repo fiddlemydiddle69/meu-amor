@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>for Gisely</title>
+
+<style>
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+  background:radial-gradient(circle at bottom,#0f0f1a,#05050a 80%);
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+
+.screen{
+  display:none;
+  padding:40px 25px;
+  opacity:0;
+  transition:0.8s;
+}
+
+.active{
+  display:block;
+  opacity:1;
+}
+
+button{
+  padding:14px 22px;
+  font-size:17px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(45deg,#ff2e63,#ff6b81);
+  color:white;
+  margin:12px;
+}
+
+.glow{
+  text-shadow:0 0 25px #ff4d88;
+}
+
+p{
+  max-width:520px;
+  margin:auto;
+  line-height:1.7;
+  font-size:18px;
+}
+
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+  from{opacity:.3;}
+  to{opacity:1;}
+}
+
+.card{
+  display:inline-block;
+  width:75px;
+  height:75px;
+  margin:8px;
+  background:#ff2e63;
+  border-radius:14px;
+  font-size:30px;
+  line-height:75px;
+}
+
+.progress{
+  width:85%;
+  height:14px;
+  background:#222;
+  margin:20px auto;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.progress-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#ff2e63,#ff6b81);
+  transition:.3s;
+}
+
+.firework{
+  position:absolute;
+  width:6px;
+  height:6px;
+  background:#ff6b81;
+  border-radius:50%;
+  animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+  to{
+    transform:translate(var(--x),var(--y));
+    opacity:0;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div class="screen active" id="start">
+<h1 class="glow">for Gisely</h1>
+<p>this is small.<br>but it’s honest.</p>
+<button onclick="next('game1')">start</button>
+</div>
+
+<!-- GAME 1 -->
+<div class="screen" id="game1">
+<h2>catch 10 hearts</h2>
+<p><span id="score">0</span>/10</p>
+</div>
+
+<!-- GAME 2 -->
+<div class="screen" id="game2">
+<h2>fill this</h2>
+<div class="progress">
+<div class="progress-fill" id="bar"></div>
+</div>
+<button onclick="charge()">tap</button>
+</div>
+
+<!-- GAME 3 MEMORY -->
+<div class="screen" id="game3">
+<h2>match them</h2>
+<div id="memory"></div>
+</div>
+
+<!-- STORY 1 -->
+<div class="screen" id="story1">
+<p>
+hey Gisely<br><br>
+i see how hard you’re trying.<br>
+even when work makes you tired.<br>
+even when you feel drained.<br><br>
+and i’m so proud of you.
+</p>
+<button onclick="next('story2')">continue</button>
+</div>
+
+<!-- STORY 2 -->
+<div class="screen" id="story2">
+<p>
+like genuinely proud.<br><br>
+you keep going even when it’s hard.<br>
+you don’t give up.<br><br>
+and that’s something i admire about you so much.
+</p>
+<button onclick="next('story3')">continue</button>
+</div>
+
+<!-- STORY 3 -->
+<div class="screen" id="story3">
+<p>
+sometimes i wish i could just be there.<br><br>
+after your long day.<br>
+just sit next to you.<br>
+let you rest.<br>
+tell you “you did enough today.”
+</p>
+<button onclick="next('story4')">continue</button>
+</div>
+
+<!-- STORY 4 -->
+<div class="screen" id="story4">
+<p>
+even though we’re ldr<br>
+and yeah it’s hard sometimes<br><br>
+i’m still here.<br>
+trying.<br>
+because you’re worth it.
+</p>
+<button onclick="next('story5')">continue</button>
+</div>
+
+<!-- STORY 5 -->
+<div class="screen" id="story5">
+<p>
+when i think about my future<br>
+you’re just there in it.<br><br>
+like automatically.<br><br>
+traveling together.<br>
+exploring the world.<br>
+laughing at nothing.
+</p>
+<button onclick="next('story6')">continue</button>
+</div>
+
+<!-- STORY 6 -->
+<div class="screen" id="story6">
+<p>
+i love your smile.<br>
+your eyes.<br>
+your hair.<br>
+your laugh.<br>
+your voice.<br><br>
+
+but it’s not just that.<br><br>
+
+i love the way you care so much.<br>
+i love how you try even when you're exhausted.<br>
+i love how strong you are even when you don’t see it.<br>
+i love the little things you say without realizing how cute they are.<br><br>
+
+sometimes i catch myself smiling just because i’m thinking about you.<br><br>
+
+and honestly…<br>
+i just love you.
+</p>
+<button onclick="next('story7')">continue</button>
+</div>
+
+<!-- STORY 7 -->
+<div class="screen" id="story7">
+<p>
+it’s not just parts of you.<br>
+it’s everything.<br><br>
+even when you’re tired.<br>
+even when you doubt yourself.<br><br>
+you’re enough.
+</p>
+<button onclick="next('final')">continue</button>
+</div>
+
+<!-- FINAL -->
+<div class="screen" id="final">
+<h2 class="glow">so…</h2>
+<p>
+i don’t want something temporary.<br><br>
+i want something real.<br><br>
+with you.<br><br><br>
+can i keep you?<br>
+like for a long, long time?
+</p>
+<button onclick="yes()">yes</button>
+<button onclick="moveNo()" id="noBtn">no</button>
+</div>
+
+<!-- YES SCREEN -->
+<div class="screen" id="yesScreen">
+<h1 class="glow">you are now mine Gisely and im gonna keep you and love you forever 😛❤️</h1>
+<p>it’s us now 🤍</p>
+</div>
+
+<script>
+
+function next(id){
+document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+for(let i=0;i<120;i++){
+let s=document.createElement("div");
+s.className="star";
+s.style.left=Math.random()*100+"vw";
+s.style.top=Math.random()*100+"vh";
+document.body.appendChild(s);
+}
+
+let score=0;
+function spawnHeart(){
+let h=document.createElement("div");
+h.style.position="absolute";
+h.style.left=Math.random()*90+"vw";
+h.style.top=Math.random()*90+"vh";
+h.innerHTML="&#10084;";
+h.style.fontSize="24px";
+h.onclick=function(){
+h.remove();
+score++;
+document.getElementById("score").innerText=score;
+if(score>=10) next("game2");
+};
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),2000);
+}
+setInterval(()=>{if(document.getElementById("game1").classList.contains("active")) spawnHeart();},800);
+
+let energy=0;
+function charge(){
+energy+=10;
+document.getElementById("bar").style.width=energy+"%";
+if(energy>=100) next("game3");
+}
+
+let emojis=["❤️","🌹","💖","🌹","❤️","💖"];
+let shuffled=[...emojis].sort(()=>Math.random()-0.5);
+let first=null, second=null, matches=0, lock=false;
+let memory=document.getElementById("memory");
+
+shuffled.forEach(e=>{
+let c=document.createElement("div");
+c.className="card";
+c.innerText="❓";
+c.dataset.value=e;
+
+c.onclick=function(){
+if(lock || c.innerText!=="❓") return;
+c.innerText=e;
+
+if(!first){first=c;}
+else{
+second=c;
+lock=true;
+
+if(first.dataset.value===second.dataset.value){
+matches++;
+first=null; second=null; lock=false;
+if(matches===3) setTimeout(()=>next("story1"),800);
+}else{
+setTimeout(()=>{
+first.innerText="❓";
+second.innerText="❓";
+first=null; second=null; lock=false;
+},800);
+}
+}
+};
+
+memory.appendChild(c);
+});
+
+function yes(){
+next("yesScreen");
+for(let i=0;i<40;i++){
+let f=document.createElement("div");
+f.className="firework";
+f.style.left="50%";
+f.style.top="50%";
+f.style.setProperty('--x',(Math.random()*300-150)+"px");
+f.style.setProperty('--y',(Math.random()*300-150)+"px");
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1000);
+}
+}
+
+function moveNo(){
+let b=document.getElementById("noBtn");
+b.style.position="absolute";
+b.style.left=Math.random()*80+"vw";
+b.style.top=Math.random()*80+"vh";
+}
+
+</script>
+</body>
+</html>
